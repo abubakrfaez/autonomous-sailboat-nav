@@ -3,3 +3,4 @@ pandas
 matplotlib
 contextily
 pyproj
+scipy

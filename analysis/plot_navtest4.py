@@ -6,6 +6,7 @@ Q1-journal figure: 2-panel layout
   (b) Distance-to-target convergence profile
 """
 
+import os
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -42,7 +43,8 @@ plt.rcParams.update({
 # =============================================================================
 # Load and clean data
 # =============================================================================
-CSV = r'c:\Users\abuba\Downloads\the sailboat projsct\main\NAVtest4.CSV'
+HERE = os.path.dirname(os.path.abspath(__file__))
+CSV  = os.path.join(HERE, '..', 'data', 'dry_tests', 'Dry_test.CSV')
 df  = pd.read_csv(CSV)
 df['Time_s'] = df['Time_ms'] / 1000.0
 
@@ -308,8 +310,8 @@ ax_dist.grid(True, linestyle=':', alpha=0.4)
 # =============================================================================
 # Save
 # =============================================================================
-OUT_PDF = r'c:\Users\abuba\Downloads\the sailboat projsct\main\NAVtest4_figure.pdf'
-OUT_PNG = r'c:\Users\abuba\Downloads\the sailboat projsct\main\NAVtest4_figure.png'
+OUT_PDF = os.path.join(HERE, 'NAVtest4_figure.pdf')
+OUT_PNG = os.path.join(HERE, 'NAVtest4_figure.png')
 
 plt.savefig(OUT_PDF, bbox_inches='tight', dpi=300)
 plt.savefig(OUT_PNG, bbox_inches='tight', dpi=300)

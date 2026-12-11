@@ -17,8 +17,9 @@ from matplotlib.collections import LineCollection
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
-CSV_PATH = os.path.join(os.path.dirname(__file__), 'NAV027.CSV')
-OUT_DIR  = os.path.dirname(__file__)
+HERE     = os.path.dirname(os.path.abspath(__file__))
+CSV_PATH = os.path.join(HERE, '..', 'data', 'field_tests', 'NAV027.CSV')
+OUT_DIR  = HERE
 
 # ── IEEE style ────────────────────────────────────────────────────────────────
 plt.rcParams.update({
